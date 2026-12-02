@@ -36,7 +36,24 @@ class _BaseState extends State<Base> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const Icon(Icons.accessibility_new, size: 150),
+            const SizedBox(height: 20),
+            ClipOval(
+              child: Image.asset(
+                'assets/images/foto.webp',
+                width: 160,
+                height: 160,
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -0.35),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              informacionPersonal['nombre'],
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            Text(informacionPersonal['profesion']),
+            const SizedBox(height: 16),
 
             // ---------------- INFORMACIÓN PERSONAL ----------------
             Card(
