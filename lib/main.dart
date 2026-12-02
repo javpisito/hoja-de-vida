@@ -222,6 +222,80 @@ class _BaseState extends State<Base> {
               ),
             ),
 
+            // ---------------- PROYECTOS ----------------
+            Card(
+              color: Colors.blue[200],
+              child: ListTile(
+                title: const Text("Proyectos actuales"),
+                leading: const Icon(Icons.rocket_launch),
+                trailing: const Icon(Icons.arrow_forward_ios_outlined),
+                onTap: () {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    isDismissible: true,
+                    builder: (r) {
+                      return Scaffold(
+                        appBar: AppBar(
+                          title: const Text("Proyectos actuales"),
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                        ),
+                        body: ListView.builder(
+                          padding: const EdgeInsets.all(8),
+                          itemCount: proyectos.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            final proyecto = proyectos[index];
+                            return Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(14),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      proyecto['nombre'],
+                                      style: const TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      proyecto['lugar'],
+                                      style: const TextStyle(
+                                        fontStyle: FontStyle.italic,
+                                        color: Colors.blueGrey,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(proyecto['descripcion']),
+                                    const SizedBox(height: 10),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 6,
+                                      children: [
+                                        for (final tecnologia
+                                            in proyecto['tecnologias'])
+                                          Chip(
+                                            label: Text(tecnologia),
+                                            visualDensity:
+                                                VisualDensity.compact,
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+
             // ---------------- REFERENCIAS ----------------
             Card(
               color: Colors.orange[200],
@@ -381,6 +455,96 @@ final List<Map<String, dynamic>> experiencias = [
     'fechaInicio': '2024-1',
     'fechaFin': '2026-1',
     'descripcion': 'Apoyo en procesos administrativos de la universidad.',
+  },
+];
+
+final List<Map<String, dynamic>> proyectos = [
+  {
+    'nombre': 'Chatbots con inteligencia artificial',
+    'lugar': 'SC ADS',
+    'descripcion':
+        'Asistentes conversacionales con IA para los clientes de la agencia. '
+        'Atienden a las personas que escriben a partir de los anuncios, '
+        'responden las preguntas frecuentes del negocio con su propio tono, '
+        'recogen los datos del interesado y pasan la conversación a un asesor '
+        'cuando hace falta. Así el negocio responde rápido a cualquier hora y '
+        'no pierde clientes potenciales.',
+    'tecnologias': ['IA generativa', 'WhatsApp', 'Automatización'],
+  },
+  {
+    'nombre': 'CRM para clínicas estéticas',
+    'lugar': 'SC ADS',
+    'descripcion':
+        'Sistemas de gestión de clientes hechos a la medida de clínicas '
+        'estéticas. Reúnen en un solo lugar los pacientes que llegan por la '
+        'publicidad, el estado de cada uno (nuevo, contactado, agendado, '
+        'atendido) y el historial de seguimiento, para que el equipo de la '
+        'clínica sepa a quién llamar y cuántos contactos terminan en cita.',
+    'tecnologias': ['CRM', 'Bases de datos', 'Desarrollo web'],
+  },
+  {
+    'nombre': 'Informes de Meta Ads',
+    'lugar': 'SC ADS',
+    'descripcion':
+        'Informes de resultados de las campañas de Facebook e Instagram, '
+        'importados desde la API de Meta y embebidos en paneles de Looker '
+        'Studio. Muestran el gasto, los mensajes, el alcance, los clics y el '
+        'costo por resultado de cada cliente, actualizados automáticamente, '
+        'para que el cliente vea sus números sin entrar al Administrador de '
+        'anuncios.',
+    'tecnologias': ['Meta Marketing API', 'Apps Script', 'Looker Studio'],
+  },
+  {
+    'nombre': 'Landing pages para clientes',
+    'lugar': 'SC ADS',
+    'descripcion':
+        'Páginas de aterrizaje de una sola página para los clientes de la '
+        'agencia, pensadas para recibir el tráfico de la publicidad y '
+        'convertirlo en contactos. Siguen una estructura estándar de '
+        'secciones, se publican en Vercel y miden las visitas con Google '
+        'Analytics.',
+    'tecnologias': ['Next.js', 'TypeScript', 'Vercel', 'GA4'],
+  },
+  {
+    'nombre': 'BombaCar',
+    'lugar': 'Desarrollo móvil – UNIAJC',
+    'descripcion':
+        'Aplicación móvil para un concesionario de vehículos. Tiene inicio de '
+        'sesión, catálogo de vehículos con su disponibilidad, detalle de cada '
+        'carro, solicitud de prueba de manejo y de servicio, y una pantalla '
+        'con el seguimiento de las solicitudes del cliente. Usa datos '
+        'simulados en memoria y una identidad visual propia.',
+    'tecnologias': ['Flutter', 'Dart'],
+  },
+  {
+    'nombre': 'MODO VIVO',
+    'lugar': 'Proyecto propio',
+    'descripcion':
+        'Tienda en línea de productos útiles para el día a día, con el lema '
+        '"Pequeños hallazgos. Días más fáciles." Incluye catálogo, página de '
+        'cada producto, pedidos con pago en línea o contraentrega, '
+        'confirmación del pedido y páginas de políticas de la tienda.',
+    'tecnologias': ['Next.js', 'React', 'TypeScript'],
+  },
+  {
+    'nombre': 'Archipiélago',
+    'lugar': 'Proyecto propio',
+    'descripcion':
+        'Juego de estrategia por turnos para 3 o 4 jugadores en un tablero de '
+        'hexágonos. Los jugadores recolectan recursos, comercian y construyen '
+        'caminos, aldeas y ciudades hasta llegar a 10 puntos de victoria. Se '
+        'juega en el navegador, en el mismo computador o contra bots, y el '
+        'motor del juego tiene pruebas automáticas.',
+    'tecnologias': ['TypeScript', 'Vite', 'Vitest'],
+  },
+  {
+    'nombre': 'Esta hoja de vida',
+    'lugar': 'Desarrollo móvil – UNIAJC',
+    'descripcion':
+        'Aplicación de hoja de vida hecha en Flutter, con secciones de '
+        'información personal, estudios, experiencia, proyectos y '
+        'referencias. Está publicada en la web con GitHub Pages.',
+    'tecnologias': ['Flutter', 'Dart', 'GitHub Pages'],
   },
 ];
 
