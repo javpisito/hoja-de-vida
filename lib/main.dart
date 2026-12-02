@@ -113,6 +113,70 @@ class _BaseState extends State<Base> {
                               leading: const Icon(Icons.cake),
                               title: Text(informacionPersonal['nacimiento']),
                             ),
+                            ListTile(
+                              leading: const Icon(Icons.link),
+                              title: Text(informacionPersonal['linkedin']),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+
+            // ---------------- PERFIL Y HABILIDADES ----------------
+            Card(
+              color: Colors.indigo[100],
+              child: ListTile(
+                title: const Text("Perfil y habilidades"),
+                leading: const Icon(Icons.psychology),
+                trailing: const Icon(Icons.arrow_forward_ios_outlined),
+                onTap: () {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    isDismissible: true,
+                    builder: (r) {
+                      return Scaffold(
+                        appBar: AppBar(
+                          title: const Text("Perfil y habilidades"),
+                          backgroundColor: Colors.indigo,
+                          foregroundColor: Colors.white,
+                        ),
+                        body: ListView(
+                          padding: const EdgeInsets.all(16),
+                          children: [
+                            const Text(
+                              "Perfil profesional",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(informacionPersonal['resumen']),
+                            const SizedBox(height: 20),
+                            const Text(
+                              "Habilidades",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            for (final habilidad in habilidades)
+                              ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: const Icon(Icons.check_circle_outline),
+                                title: Text(
+                                  habilidad['titulo'],
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                subtitle: Text(habilidad['detalle']),
+                              ),
                           ],
                         ),
                       );
@@ -197,13 +261,23 @@ class _BaseState extends State<Base> {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              subtitle: Text(
-                                experiencias[index]['empresa'] +
-                                    " - " +
-                                    experiencias[index]['ubicacion'],
-                                style: const TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                ),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "${experiencias[index]['empresa']} - ${experiencias[index]['ubicacion']}",
+                                    style: const TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  for (final funcion
+                                      in experiencias[index]['funciones'])
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 4),
+                                      child: Text("• $funcion"),
+                                    ),
+                                ],
                               ),
                               trailing: Column(
                                 mainAxisSize: MainAxisSize.min,
@@ -413,18 +487,64 @@ final Map<String, dynamic> informacionPersonal = {
   'telefono': '+57 313 763 6321',
   'ciudad': 'Jamundí, Valle del Cauca',
   'nacimiento': '07/08/2005',
+  'linkedin': 'linkedin.com/in/jordanvp',
+  'resumen':
+      'Estudiante de Ingeniería de Sistemas y desarrollador full stack junior '
+      'en SC ADS, donde construyo apps web, chatbots con IA, CRMs e informes '
+      'automatizados de publicidad digital. Tengo formación sólida en gestión, '
+      'análisis y organización de datos, y experiencia práctica en procesos '
+      'administrativos, registro documental y manejo avanzado de herramientas '
+      'ofimáticas y bases de datos. Soy responsable, meticuloso y con alta '
+      'capacidad para seguir instrucciones estructuradas y cumplir metas '
+      'semanales, orientado a la calidad y precisión de la información en '
+      'entornos digitales y de trabajo remoto.',
 };
+
+final List<Map<String, dynamic>> habilidades = [
+  {
+    'titulo': 'Desarrollo full stack',
+    'detalle':
+        'Apps web y móviles con Next.js, React, TypeScript, Flutter y Dart, '
+        'desplegadas en Vercel y GitHub Pages.',
+  },
+  {
+    'titulo': 'Tecnología y datos',
+    'detalle':
+        'Bases de datos (SQL), APIs, Apps Script y automatización con IA.',
+  },
+  {
+    'titulo': 'Tracking y automatización de leads',
+    'detalle': 'GoHighLevel (GHL), Meta Pixel y Google Analytics 4.',
+  },
+  {
+    'titulo': 'Gestión y organización',
+    'detalle': 'Registro, análisis y trazabilidad de datos.',
+  },
+  {
+    'titulo': 'Herramientas ofimáticas',
+    'detalle':
+        'Manejo avanzado de Microsoft Office (Excel, Word, Outlook) y Google '
+        'Workspace.',
+  },
+  {
+    'titulo': 'Competencias clave',
+    'detalle':
+        'Seguir instrucciones detalladas, atención al detalle, gestión del '
+        'tiempo y trabajo autónomo.',
+  },
+];
 
 final List<Map<String, dynamic>> estudios = [
   {
     'titulo': 'Ingeniería de Sistemas',
-    'fecha': 'En curso',
-    'descripcion': 'UNIAJC – Institución Universitaria Antonio José Camacho.',
+    'fecha': '2023 - Actualidad',
+    'descripcion':
+        'Pregrado – Institución Universitaria Antonio José Camacho (UNIAJC).',
   },
   {
-    'titulo': 'Certificación en Google Cloud',
+    'titulo': 'Google Cloud Data Analytics',
     'fecha': '2026-1',
-    'descripcion': 'Servicios y fundamentos de computación en la nube.',
+    'descripcion': 'Certificado de análisis de datos en Google Cloud.',
   },
   {
     'titulo': 'Inglés',
@@ -434,7 +554,7 @@ final List<Map<String, dynamic>> estudios = [
   {
     'titulo': 'Bachiller',
     'fecha': '2023',
-    'descripcion': 'Colegio Cooperativo Coomeva.',
+    'descripcion': 'Educación media – Colegio Cooperativo Coomeva.',
   },
 ];
 
@@ -445,16 +565,27 @@ final List<Map<String, dynamic>> experiencias = [
     'ubicacion': 'scads.agency · @scads_latam',
     'fechaInicio': '2026',
     'fechaFin': 'Actualidad',
-    'descripcion':
-        'Chatbots con IA, CRMs para clínicas estéticas e informes embebidos e importados de Meta Ads.',
+    'funciones': [
+      'Automatización de reportes de desempeño publicitario con conectores '
+          'propios en Apps Script y la API de Meta, eliminando herramientas '
+          'pagas de terceros.',
+      'Creación de apps web funcionales y optimizadas.',
+      'Implementación de tracking y automatización de leads (GHL, Meta Pixel, '
+          'GA4) en landing pages desplegadas en Vercel.',
+      'Desarrollo de chatbots con IA y CRMs para clínicas estéticas.',
+    ],
   },
   {
-    'puesto': 'Becario administrativo',
+    'puesto': 'Asistente administrativo (becario)',
     'empresa': 'UNIAJC',
     'ubicacion': 'Cali, Colombia',
     'fechaInicio': '2024-1',
     'fechaFin': '2026-1',
-    'descripcion': 'Apoyo en procesos administrativos de la universidad.',
+    'funciones': [
+      'Apoyo en procesos administrativos de la universidad.',
+      'Registro documental y organización de la información.',
+      'Manejo de herramientas ofimáticas y bases de datos.',
+    ],
   },
 ];
 
@@ -491,7 +622,8 @@ final List<Map<String, dynamic>> proyectos = [
         'Studio. Muestran el gasto, los mensajes, el alcance, los clics y el '
         'costo por resultado de cada cliente, actualizados automáticamente, '
         'para que el cliente vea sus números sin entrar al Administrador de '
-        'anuncios.',
+        'anuncios. Los conectores son propios, así que la agencia dejó de '
+        'pagar herramientas de terceros para generar estos reportes.',
     'tecnologias': ['Meta Marketing API', 'Apps Script', 'Looker Studio'],
   },
   {
@@ -501,49 +633,18 @@ final List<Map<String, dynamic>> proyectos = [
         'Páginas de aterrizaje de una sola página para los clientes de la '
         'agencia, pensadas para recibir el tráfico de la publicidad y '
         'convertirlo en contactos. Siguen una estructura estándar de '
-        'secciones, se publican en Vercel y miden las visitas con Google '
-        'Analytics.',
-    'tecnologias': ['Next.js', 'TypeScript', 'Vercel', 'GA4'],
-  },
-  {
-    'nombre': 'BombaCar',
-    'lugar': 'Desarrollo móvil – UNIAJC',
-    'descripcion':
-        'Aplicación móvil para un concesionario de vehículos. Tiene inicio de '
-        'sesión, catálogo de vehículos con su disponibilidad, detalle de cada '
-        'carro, solicitud de prueba de manejo y de servicio, y una pantalla '
-        'con el seguimiento de las solicitudes del cliente. Usa datos '
-        'simulados en memoria y una identidad visual propia.',
-    'tecnologias': ['Flutter', 'Dart'],
-  },
-  {
-    'nombre': 'MODO VIVO',
-    'lugar': 'Proyecto propio',
-    'descripcion':
-        'Tienda en línea de productos útiles para el día a día, con el lema '
-        '"Pequeños hallazgos. Días más fáciles." Incluye catálogo, página de '
-        'cada producto, pedidos con pago en línea o contraentrega, '
-        'confirmación del pedido y páginas de políticas de la tienda.',
-    'tecnologias': ['Next.js', 'React', 'TypeScript'],
-  },
-  {
-    'nombre': 'Archipiélago',
-    'lugar': 'Proyecto propio',
-    'descripcion':
-        'Juego de estrategia por turnos para 3 o 4 jugadores en un tablero de '
-        'hexágonos. Los jugadores recolectan recursos, comercian y construyen '
-        'caminos, aldeas y ciudades hasta llegar a 10 puntos de victoria. Se '
-        'juega en el navegador, en el mismo computador o contra bots, y el '
-        'motor del juego tiene pruebas automáticas.',
-    'tecnologias': ['TypeScript', 'Vite', 'Vitest'],
+        'secciones y se publican en Vercel. Cada landing tiene tracking con '
+        'Meta Pixel y Google Analytics 4, y los contactos que llegan se '
+        'envían automáticamente a GoHighLevel para darles seguimiento.',
+    'tecnologias': ['Next.js', 'TypeScript', 'Vercel', 'Meta Pixel', 'GA4', 'GHL'],
   },
   {
     'nombre': 'Esta hoja de vida',
     'lugar': 'Desarrollo móvil – UNIAJC',
     'descripcion':
         'Aplicación de hoja de vida hecha en Flutter, con secciones de '
-        'información personal, estudios, experiencia, proyectos y '
-        'referencias. Está publicada en la web con GitHub Pages.',
+        'información personal, perfil y habilidades, estudios, experiencia, '
+        'proyectos y referencias. Está publicada en la web con GitHub Pages.',
     'tecnologias': ['Flutter', 'Dart', 'GitHub Pages'],
   },
 ];
