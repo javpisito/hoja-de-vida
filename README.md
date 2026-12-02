@@ -15,8 +15,10 @@ Los datos están al final de `lib/main.dart`.
 
 ## Cómo volver a publicarla
 
+Desde Git Bash, en la carpeta del proyecto:
+
 ```
-flutter build web --release --base-href /hoja-de-vida/
+./publicar.sh
 ```
 
-Después se sube el contenido de `build/web` a la rama `gh-pages`.
+El script compila la versión web, cambia los nombres de los archivos en cada publicación para que el navegador no muestre una versión vieja guardada en caché, y sube el resultado a la rama `gh-pages`.
