@@ -548,8 +548,8 @@ final List<Map<String, dynamic>> estudios = [
   },
   {
     'titulo': 'Inglés',
-    'fecha': 'Nivel B1',
-    'descripcion': 'Nivel intermedio de comprensión y comunicación.',
+    'fecha': 'Nivel B2',
+    'descripcion': 'Nivel intermedio alto de comprensión y comunicación.',
   },
   {
     'titulo': 'Bachiller',
